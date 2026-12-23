@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Skill & Career Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>🎓</span>
+        SkillTrack
+    </div>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#profile">Profile</a>
+        <a href="#career">Career</a>
+        <a href="#skills">Skills</a>
+        <a href="#gap">Skill Gap</a>
+        <a href="#readiness">Readiness</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <span class="badge">
+            🌱 SMART CAREER TRACKER
+        </span>
+
+        <h1>
+            Build Your Skills.
+            <span>Shape Your Career.</span>
+        </h1>
+
+        <p>
+            Track your skills, certificates, resume progress and
+            career readiness — all in one place.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#profile" class="btn primary">
+                Get Started →
+            </a>
+
+            <a href="#career" class="btn secondary">
+                Explore Careers
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>10+</strong>
+                <small>Career Sections</small>
+            </div>
+
+            <div>
+                <strong>5</strong>
+                <small>Readiness Levels</small>
+            </div>
+
+            <div>
+                <strong>100%</strong>
+                <small>Student Focused</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-dashboard">
+
+        <div class="dashboard-top">
+            <span>Career Dashboard</span>
+            <span class="online">● Active</span>
+        </div>
+
+        <div class="score-circle">
+            <div>
+                <strong id="heroScore">0%</strong>
+                <small>Ready</small>
+            </div>
+        </div>
+
+        <h3 id="heroLevel">Starting Point</h3>
+
+        <p>
+            Keep learning. Keep growing.
+        </p>
+
+        <div class="mini-progress">
+            <span id="heroProgress"></span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile" class="section">
+
+    <div class="section-heading">
+        <span>01</span>
+
+        <div>
+            <h2>Student Profile 👤</h2>
+            <p>Create your personal career profile.</p>
+        </div>
+    </div>
+
+
+    <div class="card profile-card">
+
+        <div class="avatar">
+            👩‍💻
+        </div>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name">
+            </div>
+
+            <div class="input-group">
+                <label>College</label>
+                <input
+                    type="text"
+                    id="college"
+                    placeholder="Enter college name">
+            </div>
+
+            <div class="input-group">
+                <label>Course</label>
+                <input
+                    type="text"
+                    id="course"
+                    placeholder="e.g. B.Tech CSE">
+            </div>
+
+            <div class="input-group">
+                <label>Year</label>
+
+                <select id="year">
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button
+            class="btn primary"
+            onclick="saveProfile()">
+
+            Save Profile
+
+        </button>
+
+        <div id="profileMessage"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CAREER ================= -->
+
+<section id="career" class="section soft-bg">
+
+    <div class="section-heading">
+
+        <span>02</span>
+
+        <div>
+            <h2>Choose Your Career 🎯</h2>
+            <p>Select your target job role.</p>
+        </div>
+
+    </div>
+
+
+    <div class="career-grid">
+
+        <div
+            class="career-card"
+            onclick="selectCareer('Frontend Developer')">
+
+            <div class="career-icon">💻</div>
+
+            <h3>Frontend Developer</h3>
+
+            <p>
+                Build websites and user interfaces.
+            </p>
+
+        </div>
+
+
+        <div
+            class="career-card"
+            onclick="selectCareer('Backend Developer')">
+
+            <div class="career-icon">⚙️</div>
+
+            <h3>Backend Developer</h3>
+
+            <p>
+                Build server-side applications.
+            </p>
+
+        </div>
+
+
+        <div
+            class="career-card"
+            onclick="selectCareer('Data Analyst')">
+
+            <div class="career-icon">📊</div>
+
+            <h3>Data Analyst</h3>
+
+            <p>
+                Analyze data and generate insights.
+            </p>
+
+        </div>
+
+
+        <div
+            class="career-card"
+            onclick="selectCareer('Python Developer')">
+
+            <div class="career-icon">🐍</div>
+
+            <h3>Python Developer</h3>
+
+            <p>
+                Develop applications using Python.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="selected-career">
+
+        <span>Current Target</span>
+
+        <h3 id="selectedCareer">
+            No career selected
+        </h3>
+
+        <p id="requiredSkills">
+            Select a career to see required skills.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skills" class="section">
+
+    <div class="section-heading">
+
+        <span>03</span>
+
+        <div>
+            <h2>My Skills 💻</h2>
+            <p>
+                Update your current skill level.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="card skills-card">
+
+        <div class="skill-item">
+
+            <div class="skill-top">
+                <span>HTML</span>
+                <strong id="htmlValue">80%</strong>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+                id="htmlSkill"
+                oninput="updateSkill('html')">
+
+            <small>Web Structure</small>
+
+        </div>
+
+
+        <div class="skill-item">
+
+            <div class="skill-top">
+                <span>CSS</span>
+                <strong id="cssValue">70%</strong>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="70"
+                id="cssSkill"
+                oninput="updateSkill('css')">
+
+            <small>Web Styling</small>
+
+        </div>
+
+
+        <div class="skill-item">
+
+            <div class="skill-top">
+                <span>JavaScript</span>
+                <strong id="javascriptValue">50%</strong>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                id="javascriptSkill"
+                oninput="updateSkill('javascript')">
+
+            <small>Programming & Logic</small>
+
+        </div>
+
+
+        <div class="skill-item">
+
+            <div class="skill-top">
+                <span>React</span>
+                <strong id="reactValue">30%</strong>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="30"
+                id="reactSkill"
+                oninput="updateSkill('react')">
+
+            <small>Frontend Framework</small>
+
+        </div>
+
+
+        <div class="skill-item">
+
+            <div class="skill-top">
+                <span>Git</span>
+                <strong id="gitValue">40%</strong>
+            </div>
+
+            <input
+                type="range"
+                min="0"
+                max="100"
+                value="40"
+                id="gitSkill"
+                oninput="updateSkill('git')">
+
+            <small>Version Control</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILL GAP ================= -->
+
+<section id="gap" class="section soft-bg">
+
+    <div class="section-heading">
+
+        <span>04</span>
+
+        <div>
+            <h2>Skill Gap Finder ⭐</h2>
+
+            <p>
+                Compare your skills with your target career.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="gap-container">
+
+        <div class="card gap-card">
+
+            <h3>
+                Required Skills
+            </h3>
+
+            <div id="requiredSkillList">
+                <p>Select a career first.</p>
+            </div>
+
+        </div>
+
+
+        <div class="card gap-card">
+
+            <h3>
+                Your Skill Status
+            </h3>
+
+            <div id="skillStatusList">
+                <p>Select a career first.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEXT STEPS ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>05</span>
+
+        <div>
+            <h2>My Next Steps 🚀</h2>
+
+            <p>
+                Follow your personalized career action plan.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="card action-card">
+
+        <div id="nextSteps">
+
+            <div class="action-item">
+                <span>01</span>
+                <p>Select a career to generate your action plan.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CERTIFICATES ================= -->
+
+<section class="section soft-bg">
+
+    <div class="section-heading">
+
+        <span>06</span>
+
+        <div>
+            <h2>Certificates 🏆</h2>
+            <p>
+                Track your learning achievements.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="certificate-form card">
+
+        <div class="input-group">
+
+            <label>Certificate Name</label>
+
+            <input
+                type="text"
+                id="certificateName"
+                placeholder="e.g. Python Programming">
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>Issuing Platform</label>
+
+            <input
+                type="text"
+                id="certificatePlatform"
+                placeholder="e.g. Coursera">
+
+        </div>
+
+
+        <button
+            class="btn primary"
+            onclick="addCertificate()">
+
+            + Add Certificate
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="certificateList"
+        class="certificate-grid">
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESUME ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>07</span>
+
+        <div>
+            <h2>Resume Checklist 📄</h2>
+
+            <p>
+                Complete your professional profile.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="card resume-card">
+
+        <div class="resume-progress">
+
+            <div>
+                <span>Resume Completion</span>
+                <strong id="resumePercent">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <span id="resumeProgress"></span>
+            </div>
+
+        </div>
+
+
+        <div class="check-list">
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Contact Information
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Career Objective
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Education
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Technical Skills
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Projects
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Certificates
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                Internship
+            </label>
+
+            <label>
+                <input
+                    type="checkbox"
+                    onchange="updateResume()">
+                GitHub / LinkedIn
+            </label>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= READINESS ================= -->
+
+<section id="readiness" class="section readiness-section">
+
+    <div class="section-heading">
+
+        <span>08</span>
+
+        <div>
+            <h2>Career Readiness 📈</h2>
+
+            <p>
+                Your overall career preparation score.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="readiness-grid">
+
+        <div class="card readiness-score">
+
+            <div class="big-score">
+                <span id="readinessScore">0%</span>
+            </div>
+
+            <h3 id="readinessLevel">
+                🌱 Starting Point
+            </h3>
+
+            <p>
+                Overall Career Readiness
+            </p>
+
+        </div>
+
+
+        <div class="card feedback-card">
+
+            <span class="feedback-label">
+                SMART FEEDBACK
+            </span>
+
+            <h2 id="feedbackTitle">
+                🌱 Starting Point
+            </h2>
+
+            <p id="feedbackMessage">
+                Everyone starts somewhere. Start with one skill today and keep moving forward.
+            </p>
+
+            <div class="next-action">
+
+                <strong>🎯 Next Action</strong>
+
+                <p id="feedbackAction">
+                    Select a career and improve your skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="logo">
+        🎓 SkillTrack
+    </div>
+
+    <p>
+        Student Skill & Career Tracker
+    </p>
+
+    <small>
+        © 2026 SkillTrack. Built with HTML, CSS & JavaScript.
+    </small>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
